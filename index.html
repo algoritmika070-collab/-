@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RobloxStore - Игровая валюта и товары</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <span>RobloxStore</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Главная</a>
+                <a href="#games" class="nav-link">Игры</a>
+                <a href="#currency" class="nav-link">Валюта</a>
+                <a href="#accounts" class="nav-link">Аккаунты</a>
+                <a href="#items" class="nav-link">Предметы</a>
+            </nav>
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Поиск товаров..." id="searchInput">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="chat-btn" onclick="toggleChat()">
+                    <i class="fas fa-comments"></i>
+                </button>
+                <button class="user-btn" onclick="toggleProfile()">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Игровая валюта и товары</h1>
+                <p>Быстрая и безопасная покупка игровых товаров для ваших любимых игр</p>
+                <button class="cta-btn" onclick="scrollToGames()">Смотреть каталог</button>
+            </div>
+            <div class="hero-bg">
+                <div class="floating-icons">
+                    <i class="fas fa-coins"></i>
+                    <i class="fas fa-gem"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-trophy"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories" id="games">
+            <div class="container">
+                <h2>Популярные категории</h2>
+                <div class="category-grid">
+                    <div class="category-card" onclick="filterProducts('currency')">
+                        <div class="category-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <h3>Игровая валюта</h3>
+                        <p>Золото, кристаллы, монеты</p>
+                    </div>
+                    <div class="category-card" onclick="filterProducts('accounts')">
+                        <div class="category-icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h3>Готовые аккаунты</h3>
+                        <p>Прокачанные персонажи</p>
+                    </div>
+                    <div class="category-card" onclick="filterProducts('items')">
+                        <div class="category-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Редкие предметы</h3>
+                        <p>Оружие, броня, украшения</p>
+                    </div>
+                    <div class="category-card" onclick="filterProducts('services')">
+                        <div class="category-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Услуги</h3>
+                        <p>Буст, фарм, прокачка</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="products">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Популярные товары</h2>
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" onclick="filterProducts('all')">Все</button>
+                        <button class="filter-tab" onclick="filterProducts('currency')">Валюта</button>
+                        <button class="filter-tab" onclick="filterProducts('accounts')">Аккаунты</button>
+                        <button class="filter-tab" onclick="filterProducts('items')">Предметы</button>
+                    </div>
+                </div>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features">
+            <div class="container">
+                <h2>Почему выбирают нас?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Безопасность</h3>
+                        <p>100% безопасные сделки с гарантией возврата средств</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Быстрая доставка</h3>
+                        <p>Мгновенная доставка товаров в течение 5-7 дней</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Поддержка 24/7</h3>
+                        <p>Круглосуточная поддержка в чате и по телефону</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <h3>Лучшие цены</h3>
+                        <p>Конкурентные цены и регулярные скидки</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Корзина пуста</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Итого: <strong id="cartTotal">0 ₽</strong></span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-body" id="modalBody">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div class="modal" id="chatModal">
+        <div class="modal-content chat-modal">
+            <span class="close-modal" onclick="closeChat()">&times;</span>
+            <div class="modal-body" id="chatBody">
+                <div class="chat-header">
+                    <div class="chat-seller-info">
+                        <div class="seller-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="seller-details">
+                            <h3>Поддержка RobloxStore</h3>
+                            <span class="online-status">
+                                <i class="fas fa-circle"></i> Онлайн
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message seller-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                Добро пожаловать в RobloxStore! 👋<br>
+                                Чем могу помочь? У вас есть вопросы по товарам или нужна помощь с заказом?
+                            </div>
+                            <div class="message-time">Сейчас</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="chatInput" placeholder="Напишите сообщение..." maxlength="500">
+                        <button class="send-btn" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="action-btn" onclick="sendQuickMessage('Хочу купить Robux')">
+                            <i class="fas fa-shopping-cart"></i> Купить
+                        </button>
+                        <button class="action-btn" onclick="sendQuickMessage('Есть вопросы по товарам')">
+                            <i class="fas fa-question-circle"></i> Вопросы
+                        </button>
+                        <button class="action-btn" onclick="sendQuickMessage('Способы оплаты')">
+                            <i class="fas fa-credit-card"></i> Оплата
+                        </button>
+                        <button class="action-btn" onclick="sendQuickMessage('Контакт в Telegram')">
+                            <i class="fab fa-telegram"></i> Telegram
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content profile-modal">
+            <span class="close-modal" onclick="closeProfile()">&times;</span>
+            <div class="modal-body" id="profileBody">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h2>Мой профиль</h2>
+                </div>
+                
+                <div class="profile-tabs">
+                    <button class="profile-tab active" onclick="showProfileTab('info')">Информация</button>
+                    <button class="profile-tab" onclick="showProfileTab('orders')">Заказы</button>
+                    <button class="profile-tab" onclick="showProfileTab('settings')">Настройки</button>
+                </div>
+
+                <div class="profile-content">
+                    <!-- Profile Info Tab -->
+                    <div class="profile-tab-content active" id="profile-info">
+                        <div class="profile-form">
+                            <div class="form-group">
+                                <label>Имя:</label>
+                                <input type="text" id="userName" value="Пользователь" placeholder="Введите ваше имя">
+                            </div>
+                            <div class="form-group">
+                                <label>Email:</label>
+                                <input type="email" id="userEmail" value="i97938511@gmail.com" placeholder="Введите email">
+                            </div>
+                            <div class="form-group">
+                                <label>Телефон:</label>
+                                <input type="tel" id="userPhone" value="+7 953 211 05 03" placeholder="Введите телефон">
+                            </div>
+                            <div class="form-group">
+                                <label>Дата регистрации:</label>
+                                <input type="text" value="15 декабря 2024" readonly>
+                            </div>
+                            <button class="btn-primary" onclick="saveProfile()">Сохранить изменения</button>
+                        </div>
+                    </div>
+
+                    <!-- Orders Tab -->
+                    <div class="profile-tab-content" id="profile-orders">
+                        <div class="orders-list">
+                            <div class="order-item">
+                                <div class="order-header">
+                                    <span class="order-id">Заказ #001</span>
+                                    <span class="order-status completed">Выполнен</span>
+                                </div>
+                                <div class="order-details">
+                                    <p>80 Robux - Roblox</p>
+                                    <p>Дата: 15.12.2024</p>
+                                    <p>Сумма: 270 ₽</p>
+                                </div>
+                            </div>
+                            <div class="no-orders" style="display: none;">
+                                <i class="fas fa-shopping-bag"></i>
+                                <p>У вас пока нет заказов</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div class="profile-tab-content" id="profile-settings">
+                        <div class="settings-section">
+                            <h4>Уведомления</h4>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" checked>
+                                    Email уведомления
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" checked>
+                                    SMS уведомления
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-section">
+                            <h4>Безопасность</h4>
+                            <button class="btn-secondary" onclick="changePassword()">Изменить пароль</button>
+                        </div>
+
+                        <div class="settings-section">
+                            <h4>Аккаунт</h4>
+                            <button class="btn-danger" onclick="logout()">Выйти из аккаунта</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-gamepad"></i>
+                        <span>RobloxStore</span>
+                    </div>
+                    <p>Надежный поставщик игровых товаров и услуг</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Категории</h4>
+                    <ul>
+                        <li><a href="#">Игровая валюта</a></li>
+                        <li><a href="#">Готовые аккаунты</a></li>
+                        <li><a href="#">Редкие предметы</a></li>
+                        <li><a href="#">Услуги</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <ul>
+                        <li><a href="#">Помощь</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Возврат</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> i97938511@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> +7 953 211 05 03</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fab fa-discord"></i></a>
+                            <a href="#"><i class="fab fa-vk"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 RobloxStore. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

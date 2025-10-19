@@ -1,0 +1,40 @@
+{
+  "name": "robloxstore",
+  "version": "1.0.0",
+  "description": "Интернет-магазин игровых товаров, валюты и услуг",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 3000 -o",
+    "dev": "npx live-server --port=3000 --open=/",
+    "build": "echo 'Static site - no build process needed'",
+    "serve": "python -m http.server 3000"
+  },
+  "keywords": [
+    "gaming",
+    "store",
+    "game-currency",
+    "accounts",
+    "items",
+    "gaming-marketplace",
+    "игровой-магазин",
+    "валюта",
+    "аккаунты"
+  ],
+  "author": "RobloxStore Team",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/robloxstore.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/robloxstore/issues"
+  },
+  "homepage": "https://yourusername.github.io/robloxstore/",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
